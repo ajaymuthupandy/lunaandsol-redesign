@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-olive: #9f8756;
+  --color-olive-deep: #7d6a43;
+  /* Same olive, deepened for text and buttons on light backgrounds (5.35:1 on cream) */
+  --color-olive-ink: #6e5c38;
+  --color-sand: #dad2bd;
+  --color-cream: #f5e8d5;
+  --color-ink: #3b3224;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-olive);
+}
+
+body {
+  background: var(--color-olive);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-olive);
+  color: var(--color-cream);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#classes :focus-visible,
+#pricing :focus-visible {
+  outline-color: var(--color-olive-ink);
+}

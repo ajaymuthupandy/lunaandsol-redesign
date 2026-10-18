@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna &amp; Sol UI/UX Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #9f8756; --olive-deep: #6e5c38; --sand: #dad2bd; --cream: #f5e8d5; --ink: #3b3224;
+    --paper: #fbf6ee; --line: #e6dccb; --muted: #6f6556;
+    --high: #b3412e; --med: #b9822a; --low: #5f7a52; --pass: #3f7a5a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 Poppins, system-ui, sans-serif; }
+  a { color: var(--olive-deep); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header.top { background: var(--olive-deep); color: var(--cream); padding: 40px 0 32px; }
+  h1, h2, h3 { font-family: Montserrat, system-ui, sans-serif; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(28px, 4vw, 40px); }
+  header.top p { margin: 8px 0 0; color: #eadfca; max-width: 760px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 13px; color: #e1d5bd; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: -22px 0 28px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font: 700 28px Montserrat, sans-serif; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.high b { color: var(--high); } .stat.med b { color: var(--med); } .stat.low b { color: var(--low); } .stat.pass b { color: var(--pass); }
+  section { margin: 0 0 36px; }
+  h2 { font-size: 22px; margin-bottom: 12px; }
+  .lede { color: var(--muted); margin: 0 0 14px; max-width: 760px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f3ecdf; font-weight: 600; font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .finding { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .finding.high { border-left-color: var(--high); } .finding.med { border-left-color: var(--med); } .finding.low { border-left-color: var(--low); }
+  .finding h3 { font-size: 16px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .tag { font: 600 11px Poppins, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; color: #fff; }
+  .tag.high { background: var(--high); } .tag.med { background: var(--med); } .tag.low { background: var(--low); }
+  .where { font-size: 12px; color: var(--muted); font-weight: 400; font-family: Poppins, sans-serif; }
+  .finding dl { display: grid; grid-template-columns: 92px 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 14px; }
+  .finding dt { color: var(--muted); font-size: 13px; }
+  .finding dd { margin: 0; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0,0,0,.15); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top; }
+  figcaption { font-size: 12px; padding: 8px 10px; color: var(--muted); }
+  ul.ok { margin: 0; padding-left: 18px; }
+  ul.ok li { margin-bottom: 4px; }
+  footer.end { padding: 24px 0 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .finding dl { grid-template-columns: 1fr; }
+    .finding dt { margin-top: 6px; }
+    table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Luna &amp; Sol: UI/UX audit</h1>
+    <p>A full review of the redesigned one-page site covering layout, alignment, spacing, imagery, crowding, readability, accessibility and asset weight. Every finding was measured in a real browser, not estimated.</p>
+    <div class="meta">
+      <span>Audited: 18 Oct 2026</span>
+      <span>Tool: agent-browser (Vercel Labs, Chrome over CDP)</span>
+      <span>Viewports: 1920×1080 · 1536×777 · 1366×657 · 768×1024 · 390×844</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat high"><b>7</b><span>High severity</span></div>
+    <div class="stat med"><b>11</b><span>Medium severity</span></div>
+    <div class="stat low"><b>8</b><span>Low severity</span></div>
+    <div class="stat pass"><b>9</b><span>Checks passed</span></div>
+  </div>
+
+  <section>
+    <h2>Status after fixes</h2>
+    <p class="lede">All 26 findings were addressed without changing the theme, fonts or alignment. Re-measured on the production build at all 5 viewports:</p>
+    <table>
+      <thead><tr><th>Area</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Headings / buttons on light backgrounds</td><td class="num">2.29–2.86:1</td><td class="num">4.29–5.35:1 (text olive #6E5C38)</td></tr>
+        <tr><td>Text on the olive surface</td><td class="num">2.29:1 (sand)</td><td class="num">2.86–3.46:1 (cream/white). Large headings pass; small text still below 4.5:1. See note.</td></tr>
+        <tr><td>Phone navigation</td><td>None</td><td>4 links under the logo, plus “Back to top” in the footer</td></tr>
+        <tr><td>Class tiles</td><td class="num">26 tiles, 12 photos, 4 enlarged</td><td class="num">14 tiles, no duplicates; Bestie/Gangs shown as badges; only sharp photos featured</td></tr>
+        <tr><td>Classes section height</td><td class="num">2,260px desktop / 3,447px phone</td><td class="num">1,316px / 2,544px</td></tr>
+        <tr><td>Booking</td><td>Hidden behind hover</td><td>“Book” always visible; tile opens details by tap or keyboard</td></tr>
+        <tr><td>Headings for screen readers</td><td class="num">57 h3</td><td class="num">19 h3</td></tr>
+        <tr><td>Text under 12px</td><td>11px in 4 places</td><td>None</td></tr>
+        <tr><td>Instructor row</td><td>No pause; 3 placeholder images</td><td>Pause/play button; initials fallback</td></tr>
+        <tr><td>Grid holes under filters</td><td>—</td><td>0 (a “Help me choose” tile completes rows)</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="margin-top:12px"><b>Note:</b> fully passing 4.5:1 for small text on the olive surface would need a darker olive background, which would change the brand theme. It was kept as instructed. Cream/white is the most readable option within the theme.</p>
+  </section>
+
+  <section>
+    <h2>Summary (original audit)</h2>
+    <p class="lede">The layout grid is solid. All section headings, the class grid, pricing and footer share the same left and right edges at every viewport, there is no horizontal scrolling, and the console shows no errors. The biggest problems are elsewhere:</p>
+    <ul class="ok">
+      <li><b>Readability:</b> the brand olive is too light for the text placed on and over it.</li>
+      <li><b>Mobile navigation:</b> phones get no menu at all.</li>
+      <li><b>Imagery:</b> 12 low-resolution photos are stretched and repeated across 26 class tiles.</li>
+      <li><b>Crowding:</b> the class grid is very long, and the instructors area repeats the same information.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Measured layout</h2>
+    <p class="lede">Heading left edge and section height per viewport. Matching left edges confirm the alignment is consistent.</p>
+    <table>
+      <thead><tr><th>Viewport</th><th>Heading left edge</th><th>Hero</th><th>Classes</th><th>Pricing</th><th>Instructors + footer</th><th>Page height</th></tr></thead>
+      <tbody>
+        <tr><td>1920×1080</td><td class="num">280px (all sections)</td><td class="num">1080</td><td class="num">2260</td><td class="num">1080</td><td class="num">770 + 311</td><td class="num">5500</td></tr>
+        <tr><td>1536×777</td><td class="num">88px (all sections)</td><td class="num">777</td><td class="num">2260</td><td class="num">777</td><td class="num">564 + 311</td><td class="num">4688</td></tr>
+        <tr><td>1366×657</td><td class="num">24px (all sections)</td><td class="num">657</td><td class="num">2260</td><td class="num">657</td><td class="num">542 + 311</td><td class="num">4427</td></tr>
+        <tr><td>768×1024</td><td class="num">24px (all sections)</td><td class="num">1024</td><td class="num">2312</td><td class="num">1138</td><td class="num">687 + 617</td><td class="num">5777</td></tr>
+        <tr><td>390×844</td><td class="num">16px (all sections)</td><td class="num">981</td><td class="num">3447</td><td class="num">1712</td><td class="num">570 + 726</td><td class="num">7435</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>High severity</h2>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Text contrast fails WCAG AA across the brand palette <span class="where">Header · Hero · Section headings · Buttons · Footer</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>
+          <span class="swatch" style="background:#dad2bd"></span>Sand on olive <b>2.29:1</b>: nav links, footer links, ribbon, hero fact labels, “in Berawa, Bali.”<br>
+          <span class="swatch" style="background:#9f8756"></span>Olive on cream <b>2.86:1</b>: “Classes” heading, unselected filter pills<br>
+          <span class="swatch" style="background:#9f8756"></span>Olive on sand <b>2.29:1</b>: “Pricing” heading<br>
+          <span class="swatch" style="background:#fff"></span>White on olive <b>2.86–3.46:1</b>: “Buy now”, selected filter pill<br>
+          Required: 4.5:1 for normal text, 3:1 for large text (24px+, or 18.7px+ bold).</dd>
+        <dt>Why it matters</dt><dd>Hard to read outdoors on a phone, which is exactly where a Bali studio’s visitors are, and it fails accessibility standards.</dd>
+        <dt>Fix</dt><dd>
+          <ul class="ok">
+            <li>Keep <code>#9F8756</code> for surfaces and large display type.</li>
+            <li>Add a text olive <span class="swatch" style="background:#6e5c38"></span><code>#6E5C38</code> for headings, pills and buttons on light backgrounds. It measures 5.35:1 on cream and 6.46:1 under white text.</li>
+            <li>On olive surfaces, use cream or white for every readable line, and keep sand for decoration only.</li>
+          </ul></dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> No navigation on phones <span class="where">Header · ≤767px</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>At 390×844 the header menu is <code>display:none</code> and there is no menu button. The only control is “Book now”. The page is 7,435px tall, so users must scroll through about 9 screens to reach Pricing or Instructors.</dd>
+        <dt>Fix</dt><dd>Add a compact menu button that opens the four anchors, or a horizontally scrollable anchor row under the logo.</dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Navigation disappears once you scroll <span class="where">Header (absolute)</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>The header is <code>position:absolute</code>. It scrolls away after the first screen, so on a page 4,400–7,400px tall there is no way to jump sections or book without scrolling back up. The floating WhatsApp button was also removed.</dd>
+        <dt>Trade-off</dt><dd>The header was made non-sticky on purpose, so it never covers content.</dd>
+        <dt>Fix</dt><dd>Show a slim header only when the user scrolls <i>up</i> (it hides while reading down), or add a “Back to top” link to the footer. The footer already repeats the section links.</dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Low-resolution class photos are enlarged and look soft <span class="where">Classes · featured and wide tiles</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>
+          Source photos are 401–533px wide.
+          <ul class="ok">
+            <li>Featured tiles render at <b>672×456px</b>: Powerhouse Reformer (454px source, 1.5×), Barre (533px, 1.3×), Pulse &amp; Burn (453px, 1.5×).</li>
+            <li>The wide “Gangs · Pulse &amp; Burn” tile has the same problem.</li>
+            <li>On a retina (2×) screen the enlargement doubles, to 2.5–3×.</li>
+          </ul>
+          Only the hero photo (1141px) is sharp at its displayed size.</dd>
+        <dt>Fix</dt><dd>Ask the studio for originals of at least 1400px. Until then, don’t feature low-resolution photos at double size: switch featured tiles to a single-width tile, or pick the hero-quality shot for the large slots.</dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Repeated and unsuited class photos <span class="where">Classes grid</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>26 tiles share only 12 photos.
+          <ul class="ok">
+            <li><b>Repeats:</b> Powerhouse Reformer appears 4×; Barre, Reformer Stretch, Pulse &amp; Burn and Yin Yoga 3× each.</li>
+            <li><b>Wrong photo:</b> “Stretch &amp; Mobility” uses the Barre photo.</li>
+            <li><b>Wrong discipline:</b> the “Barre” photo shows a floor stretch on a mat, not barre work.</li>
+            <li><b>Copies:</b> every Bestie/Gangs tile is a copy of its base class.</li>
+          </ul></dd>
+        <dt>Fix</dt><dd>Show the 14 base classes only, and mark which ones are also offered as “Bestie” (duo) or “Gangs” (group of 4) with small badges. This cuts the grid by about 45% and removes every duplicate photo.</dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Class section is long and crowded <span class="where">Classes</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>2,260px tall on desktop (about 3 screens at 1536×777) and 3,447px on mobile (about 4 screens) under the default “All” filter. That is 46% of the whole mobile page.</dd>
+        <dt>Fix</dt><dd>Use the base-class grid from the previous finding. Alternatively, default to the “Reformer” filter and show “All” on demand.</dd>
+      </dl>
+    </div>
+
+    <div class="finding high">
+      <h3><span class="tag high">High</span> Class details are hidden behind hover <span class="where">Class tiles</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>
+          <ul class="ok">
+            <li><b>Hidden content:</b> the description and “Book” button only appear on mouse hover.</li>
+            <li><b>Touch:</b> phones need a tap on the tile, and nothing signals that.</li>
+            <li><b>Keyboard:</b> the tile itself cannot receive keyboard focus (<code>tabIndex = -1</code>). The only focusable item is a link inside a hidden panel.</li>
+          </ul></dd>
+        <dt>Fix</dt><dd>Always show a small “Book” pill on each tile. Make the tile a real button that opens the details. On touch screens, show the one-line description by default.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Medium severity</h2>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Every class name is announced twice <span class="where">Class tiles · screen readers</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>Each tile renders its name as two <code>&lt;h3&gt;</code>s, the resting label plus the hover panel: 57 <code>h3</code>s for 26 classes and 5 price cards.</dd>
+        <dt>Fix</dt><dd>Mark the hover-panel copy <code>aria-hidden</code>, or render the name once and animate only the panel body.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Filter tabs use incomplete ARIA <span class="where">Classes filters</span></h3>
+      <dl>
+        <dt>Measured</dt><dd><code>role="tab"</code> with no <code>tabpanel</code>, no <code>aria-controls</code>, and no arrow-key navigation, so assistive tech announces a broken tab pattern.</dd>
+        <dt>Fix</dt><dd>Use plain toggle buttons with <code>aria-pressed</code>.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Mobile filter row is clipped with no hint <span class="where">Classes · 390px</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>“Yoga / Mat / Barre” is cut off at the screen edge. The row scrolls sideways, but the scrollbar is hidden, so “Bring Your Bestie” and “Create Your Gangs” are undiscoverable.</dd>
+        <dt>Fix</dt><dd>Wrap the pills onto two lines, or add an edge fade and a peek of the next pill.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Text below 12px <span class="where">Class tiles (mobile) · Ratings · Copyright</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>11px: class duration and level, class descriptions, star ratings, and the copyright line. At 11px, sand-on-olive text is barely legible.</dd>
+        <dt>Fix</dt><dd>Use 13px minimum on mobile and 12px for legal text, at the higher-contrast colors.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Tap targets under 44px <span class="where">Header · Class tiles · Logo</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>Header nav links 26px tall; tile “Book” buttons 28px on mobile and 36px on desktop; logo link 36px; filter pills 43px.</dd>
+        <dt>Fix</dt><dd>Pad interactive elements to at least 44×44px. The text size can stay the same.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Auto-moving instructor row can’t be paused on touch or keyboard <span class="where">Instructors</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>The row loops continuously (110 s per cycle) and pauses only on mouse hover. WCAG 2.2.2 requires a pause control for motion that lasts more than 5 seconds. Reduced-motion users are handled correctly.</dd>
+        <dt>Fix</dt><dd>Add a small pause/play button, or make it a manual swipe row with snap points.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Placeholder instructor images <span class="where">Instructors</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>3 of 27 cards have no real photo: Olivia Mc Mahon has a meditation silhouette, and Emilie Rudolf and Rina Nurdjaya have logo artwork. In a photo row they read as missing images.</dd>
+        <dt>Fix</dt><dd>Get the portraits, or use a consistent designed fallback: initials on sand, in the same style as the other cards.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Same information repeated five times <span class="where">Hero · Instructors tags · Ribbon · Footer · Filters</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>“Reformer / Mat / Barre / Yoga” appears in the hero headline, the instructor tags, the ribbon, the footer description and the class filters. On mobile, the instructor tags wrap 4 + 1 and the ribbon wraps to 3 centered lines, so the area feels crowded.</dd>
+        <dt>Fix</dt><dd>Keep the ribbon on desktop only, or drop the instructor tags and keep just “27 teachers”.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Hero fact strip breaks 3 + 2 on tablet <span class="where">Hero · 768px</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>Five facts in a three-column grid leave an orphan row of two (“45–60 minutes”, “All levels”), so the strip looks unbalanced.</dd>
+        <dt>Fix</dt><dd>Use 5 columns from 640px, or show 4 facts plus a combined “45–60 min · all levels” item.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Mobile hero is taller than the screen <span class="where">Hero · 390×844</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>The hero is 981px tall on an 844px screen, so the fact strip starts below the fold. On a phone the photo mosaic takes 340px before any facts.</dd>
+        <dt>Fix</dt><dd>Reduce the mosaic to about 260px on phones, or show only the main photo.</dd>
+      </dl>
+    </div>
+
+    <div class="finding med">
+      <h3><span class="tag med">Medium</span> Unoptimized image files <span class="where">public/images</span></h3>
+      <dl>
+        <dt>Measured</dt><dd>
+          Total 2.3 MB of JPG/PNG.
+          <ul class="ok">
+            <li><b>hannah-fearon.jpg:</b> 1536×1536, 355 KB, displayed at ≤360px.</li>
+            <li><b>yoga-day.png:</b> 318 KB, a photo saved as PNG.</li>
+            <li><b>Other large files:</b> maria-podrezenko.jpg 168 KB, lisa-coghlan.jpg 164 KB.</li>
+          </ul>
+          Next.js also logs that the hero photo, the largest element on screen at load, is delayed by its fade-in animation.</dd>
+        <dt>Fix</dt><dd>Pre-size every image to its largest displayed size, convert to WebP, and remove the hero photo’s entry animation. <b>Done in this pass</b>; see “Optimization applied” below.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Low severity</h2>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Two different “Book” actions side by side <span class="where">Header</span></h3>
+      <dl><dt>Measured</dt><dd>The nav item “Book” scrolls to the footer, while the “Book now” button next to it opens WhatsApp.</dd><dt>Fix</dt><dd>Rename the nav item “Contact” or drop it, since “Book now” already covers booking.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Inconsistent link behavior in the footer column <span class="where">Footer · page links</span></h3>
+      <dl><dt>Measured</dt><dd>Classes, Pricing and Instructors scroll within the page, but “Book a class” opens WhatsApp in a new tab, with no visual cue.</dd><dt>Fix</dt><dd>Move “Book a class” to the contact column, or add the WhatsApp icon to it.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Inconsistent CTA placement in Pricing <span class="where">Pricing · desktop</span></h3>
+      <dl><dt>Measured</dt><dd>The Membership CTA is right-aligned in its band, while the promo cards’ “Buy now” sits bottom-left. At 1920×1080 the stretched promo cards also leave about 120px of empty white above their buttons.</dd><dt>Fix</dt><dd>Align every CTA to the same side, and cap the card height on tall screens.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Membership perks split unevenly on tablet <span class="where">Pricing · 768px</span></h3>
+      <dl><dt>Measured</dt><dd>The five perks break 3 + 2 into two columns, and the decorative circle sits close to the top-right content.</dd><dt>Fix</dt><dd>Use a single column under 1024px, or reduce to four perks.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Empty bands around the ribbon on tall screens <span class="where">Instructors · 1920×1080</span></h3>
+      <dl><dt>Measured</dt><dd>The ribbon is centered in spare height, leaving about 70px of empty olive above and below it.</dd><dt>Fix</dt><dd>Accept it, or let the instructor cards take more of the height.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Hover-only motion on instructor photos <span class="where">Instructors</span></h3>
+      <dl><dt>Measured</dt><dd>Photos are 35% desaturated until hover, so touch users never see them in full color.</dd><dt>Fix</dt><dd>Show full color by default on touch devices (<code>@media (hover: none)</code>).</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Very small star ratings <span class="where">Class tiles</span></h3>
+      <dl><dt>Measured</dt><dd>The 11px gold stars have low contrast against busy photos, and the review counts (1–3) are too small to build trust.</dd><dt>Fix</dt><dd>Show ratings only on featured tiles, at 13px with a dark backing chip.</dd></dl>
+    </div>
+
+    <div class="finding low">
+      <h3><span class="tag low">Low</span> Tight leading on the large hero headline <span class="where">Hero</span></h3>
+      <dl><dt>Measured</dt><dd>Line height is 1.02 at 74px, so the descender of “g” in “Yoga” nearly touches the cap height of “in”.</dd><dt>Fix</dt><dd>Use a line height of 1.06–1.08.</dd></dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Checks passed</h2>
+    <ul class="ok">
+      <li>Every section heading, grid, card row and footer column shares the same left and right edges at all 5 viewports.</li>
+      <li>No horizontal scrolling at any viewport (page width equals screen width).</li>
+      <li>No JavaScript errors or failed requests.</li>
+      <li>No overlapping elements. The header is not fixed, and no floating buttons remain.</li>
+      <li>Jump links land flush at the top of each section.</li>
+      <li>The class grid packs with no holes under every filter (26 / 4 / 10 / 9 / 3).</li>
+      <li>Every WhatsApp CTA carries a pre-filled message naming the class or package.</li>
+      <li>Reduced-motion users get a static instructor row.</li>
+      <li>One <code>h1</code>, logical <code>h2</code> sections, a page title and Open Graph metadata are present.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Optimization applied</h2>
+    <p class="lede">Done alongside this audit, so the Vercel deployment stays small:</p>
+    <table>
+      <thead><tr><th>Change</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>All 41 images resized to their largest displayed size (×2 for retina) and converted to WebP</td><td class="num">Images: 2,232 KB → 676 KB (−70%)</td></tr>
+        <tr><td>Next.js image optimizer turned off (<code>images.unoptimized</code>), since files are already optimized</td><td>No Vercel image-transformation usage or cache storage</td></tr>
+        <tr><td>Static export (<code>output: "export"</code>)</td><td>Deploys as plain HTML/CSS/JS, with no server functions</td></tr>
+        <tr><td><code>.vercelignore</code> excludes audit/, scripts/ and docs</td><td>Only the site itself is uploaded</td></tr>
+        <tr><td>Hero photo entry animation removed</td><td>Largest on-screen element paints immediately; Next.js warning cleared</td></tr>
+        <tr><td>Verified on the built site</td><td class="num">85/85 images WebP, 0 broken, 0 errors · ~1.07 MB total page transfer · 1.1 MB upload</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <figure><img src="screens/desktop-top.webp" alt="Desktop hero at 1536 by 777" loading="lazy"><figcaption>Hero · 1536×777</figcaption></figure>
+      <figure><img src="screens/desktop-classes.webp" alt="Desktop classes grid with enlarged featured tiles" loading="lazy"><figcaption>Classes: soft featured tiles · 1536×777</figcaption></figure>
+      <figure><img src="screens/desktop-pricing.webp" alt="Desktop pricing" loading="lazy"><figcaption>Pricing · 1536×777</figcaption></figure>
+      <figure><img src="screens/desktop-xl-team.webp" alt="Instructors and footer at 1920 by 1080" loading="lazy"><figcaption>Instructors + footer · 1920×1080</figcaption></figure>
+      <figure><img src="screens/tablet-top.webp" alt="Tablet hero with fact strip breaking three plus two" loading="lazy"><figcaption>Hero: fact strip 3 + 2 · 768×1024</figcaption></figure>
+      <figure><img src="screens/tablet-pricing.webp" alt="Tablet pricing" loading="lazy"><figcaption>Pricing: perks 3 + 2 · 768×1024</figcaption></figure>
+      <figure><img src="screens/mobile-top.webp" alt="Mobile hero without navigation" loading="lazy"><figcaption>Hero: no nav on phones · 390×844</figcaption></figure>
+      <figure><img src="screens/mobile-classes.webp" alt="Mobile classes with clipped filter row" loading="lazy"><figcaption>Classes: clipped filters · 390×844</figcaption></figure>
+      <figure><img src="screens/mobile-team.webp" alt="Mobile instructors with wrapped tags and ribbon" loading="lazy"><figcaption>Instructors: crowded tags + ribbon · 390×844</figcaption></figure>
+      <figure><img src="screens/laptop-top.webp" alt="Laptop hero at 1366 by 657" loading="lazy"><figcaption>Hero · 1366×657</figcaption></figure>
+      <figure><img src="screens/desktop-full.webp" alt="Full page at 1536 wide" loading="lazy"><figcaption>Full page · 1536 wide</figcaption></figure>
+      <figure><img src="screens/mobile-book.webp" alt="Mobile footer" loading="lazy"><figcaption>Footer · 390×844</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">Luna &amp; Sol redesign · Audit generated with agent-browser · Screenshots in <code>audit/screens/</code></div>
+</footer>
+</body>
+</html>
